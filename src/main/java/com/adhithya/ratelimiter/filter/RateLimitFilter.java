@@ -24,11 +24,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		this.quotaConfig = quotaConfig;
 	}
 
-	@Override
-	protected boolean shouldNotFilter(HttpServletRequest request) {
-		return request.getRequestURI().startsWith(request.getContextPath() + "/actuator/");
-	}
-
+@Override
+protected boolean shouldNotFilter(HttpServletRequest request) {
+    String uri = request.getRequestURI();
+    String ctx = request.getContextPath();
+    return uri.startsWith(ctx + "/actuator/") || uri.equals(ctx + "/metrics/summary");
+}
 	@Override
 	protected void doFilterInternal(
 			HttpServletRequest request,
